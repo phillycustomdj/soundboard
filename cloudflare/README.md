@@ -13,7 +13,7 @@ collections on each page load and derives labels from filenames. No redeploy or
 database is required. Files under other prefixes are not listed or served. **Everything
 under a valid public collection path becomes publicly playable after launch.**
 Do not upload restricted or unapproved audio to that prefix. Empty folders do
-not create tabs. Original six pads retain their ordering. The player uses maximum clip volume, with no random, stop or volume controls. No admin upload panel.
+not create sections. All populated collections appear on a single page with color-coded buttons. Original six pads retain their ordering. The player uses maximum clip volume, with no random, stop or volume controls. No admin upload panel.
 
 ## Build and test
 `node build.mjs` produces the self-contained Worker in `dist/worker.mjs`.
