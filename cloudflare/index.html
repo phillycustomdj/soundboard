@@ -9,88 +9,101 @@
     :root {color-scheme:dark;--background:#111;--panel:#1a1a1a;--accent:#e19a5e;--muted:#a3a3a3;--line:#383838}
     * {box-sizing:border-box}
     body {margin:0;background:var(--background);color:#fff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
-    main {max-width:760px;margin:auto;padding:56px 22px 32px}
-    header {text-align:center;margin-bottom:36px}
+    main {max-width:1100px;margin:auto;padding:42px 24px 32px}
+    header {text-align:center;margin-bottom:34px}
     h1 {font-size:clamp(25px,5vw,36px);letter-spacing:.09em;text-transform:uppercase;margin:0;color:var(--accent)}
-    .tabs {display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
-    button {font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:10px;cursor:pointer}
-    button:hover {background:#292929;border-color:#777}
+    .collection {--hue:32;margin:0 0 28px}
+    .collection[data-group="virtual-mennu"] {--hue:32}
+    .collection[data-group="actual-sounds"] {--hue:190}
+    .collection[data-group="comedy"] {--hue:324}
+    .collection[data-group="family-guy"] {--hue:145}
+    .collection[data-group="odds-and-ends"] {--hue:215}
+    .collection[data-group="patton-oswalt"] {--hue:276}
+    .collection[data-group="professor-frink"] {--hue:50}
+    .collection[data-group="rustlers-rhapsody"] {--hue:16}
+    .collection[data-group="simpsons"] {--hue:85}
+    .collection[data-group="the-big-lebowski"] {--hue:0}
+    h2 {margin:0 0 12px;font-size:1.1rem;font-weight:700;color:hsl(var(--hue) 75% 79%);letter-spacing:.02em}
+    .grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    button {font:inherit;color:inherit;border:1px solid hsl(var(--hue) 45% 46%);background:hsl(var(--hue) 42% 22%);border-radius:11px;cursor:pointer}
+    button:hover {background:hsl(var(--hue) 48% 30%);border-color:hsl(var(--hue) 65% 69%)}
     button:active {transform:scale(.98)}
-    button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
-    button:disabled {opacity:.45;cursor:default}
-    .tab {padding:11px 16px;font-weight:650;color:var(--muted);white-space:nowrap}
-    .tab[aria-selected=true] {background:#352518;color:var(--accent);border-color:#a36535}
-    .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .pad {min-height:108px;text-align:center;padding:20px;overflow-wrap:anywhere;font-weight:750;text-transform:uppercase;letter-spacing:.035em;box-shadow:0 3px 6px #0005}
-    .pad.playing {background:#3a291b;border-color:var(--accent);color:var(--accent)}
+    button:focus-visible {outline:2px solid hsl(var(--hue) 80% 82%);outline-offset:3px}
+    .pad {min-height:78px;text-align:center;padding:13px;overflow-wrap:anywhere;font-weight:700;letter-spacing:.015em;box-shadow:0 3px 6px #0005}
+    .pad.playing {background:hsl(var(--hue) 66% 42%);border-color:hsl(var(--hue) 80% 85%);box-shadow:0 0 15px hsl(var(--hue) 78% 52% / .5);color:white}
     .grid.patton-theme {
       padding:24px; border:1px solid #ffffff35; border-radius:26px;
       background-image:linear-gradient(180deg,#080b1233,#080b12b0),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Patton_Oswalt_in_2025_%28cropped%29.jpg/960px-Patton_Oswalt_in_2025_%28cropped%29.jpg");
-      background-size:cover; background-position:center 32%; min-height:530px;
+      background-size:cover; background-position:center 32%; min-height:400px;
       align-content:end; box-shadow:0 20px 44px #0008;
     }
     .patton-theme .pad {
-      min-height:78px; color:white; background:linear-gradient(145deg,#ffffff36,#ffffff13);
+      min-height:78px; color:white; background:linear-gradient(145deg,#d5b4ff50,#55338244);
       border:1px solid #ffffff80; border-radius:22px; backdrop-filter:blur(15px) saturate(150%);
       -webkit-backdrop-filter:blur(15px) saturate(150%); box-shadow:inset 0 1px 1px #ffffffa8,0 6px 18px #0006;
       text-shadow:0 1px 6px #000; text-transform:none; letter-spacing:0;
     }
-    .patton-theme .pad:hover {background:#ffffff44}
-    .patton-theme .pad.playing {background:#e7a46b88;border-color:#ffdfad;color:white}
+    .patton-theme .pad:hover {background:#b791e76b}
+    .patton-theme .pad.playing {background:#a45ceab0;border-color:#e3caff;color:white}
     .art-credit {font-size:.72rem;color:var(--muted);text-align:right;margin:8px 0;}
     .art-credit a {color:inherit}
-    @media(max-width:480px){.grid.patton-theme{padding:12px;min-height:500px;gap:10px}.patton-theme .pad{padding:12px;min-height:70px;border-radius:17px}}
+    @media(max-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.patton-theme{padding:12px;min-height:480px;gap:10px}.patton-theme .pad{padding:12px;min-height:64px;border-radius:17px}}
     .status:empty {display:none}
+    .status:not(.error) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .status {margin:20px 0;color:var(--muted);font-size:.87rem}
     footer {text-align:center;margin-top:35px;font-size:12px;letter-spacing:1px;color:var(--muted)}
     footer a {color:inherit;text-decoration:none}
-    @media(max-width:480px) {main{padding:34px 16px 24px}header{margin-bottom:25px}.grid{gap:10px}.pad{min-height:93px;padding:13px;font-size:.85rem}.tabs{margin-bottom:16px}}
+    @media(max-width:480px) {main{padding:34px 16px 24px}header{margin-bottom:25px}.grid{gap:10px}.pad{min-height:72px;padding:11px;font-size:.85rem}.collection{margin-bottom:25px}}
     @media(prefers-reduced-motion:reduce){button:active{transform:none}}
   </style>
 </head>
 <body>
 <main>
   <header><h1>Mennu Soundboard</h1></header>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Sound collections"></div>
-  <section class="grid" id="pads" role="tabpanel" aria-label="Sound buttons"></section>
-  <p class="art-credit" id="art-credit" hidden>Photo: <a href="https://commons.wikimedia.org/wiki/File:Patton_Oswalt_in_2025_(cropped).jpg">Gage Skidmore / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (cropped)</p>
   <p class="status" id="status" role="status" aria-live="polite">Loading sounds…</p>
+  <div id="collections"></div>
+  <template id="credit-template"><p class="art-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Patton_Oswalt_in_2025_(cropped).jpg">Gage Skidmore / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> (cropped)</p></template>
   <footer><a href="https://mennu.com/">mennu.com</a></footer>
 </main>
 <script>
 (() => {
-  const tabs=document.querySelector('#tabs'), pads=document.querySelector('#pads'), status=document.querySelector('#status');
-  const active=new Map(); let collections=[], selected=null;
-  const message=(text)=>{status.textContent=text};
+  const root=document.querySelector('#collections'), status=document.querySelector('#status');
+  const active=new Map();
+  const message=(text,error=false)=>{status.textContent=text;status.classList.toggle('error',error)};
   function refreshPlaying(){
-    for(const button of pads.querySelectorAll('button')) button.classList.toggle('playing',active.has(button.dataset.key));
+    for(const button of root.querySelectorAll('button')) button.classList.toggle('playing',active.has(button.dataset.key));
   }
   function finish(key,audio){
-    if(active.get(key)===audio){active.delete(key);refreshPlaying();if(!active.size&&selected)message('');}
+    if(active.get(key)===audio){active.delete(key);refreshPlaying();if(!active.size)message('');}
   }
   function play(sound){
     const previous=active.get(sound.key);
     if(previous){previous.pause();finish(sound.key,previous);}
     const audio=new Audio(sound.url); audio.volume=1; active.set(sound.key,audio); refreshPlaying();
     audio.addEventListener('ended',()=>finish(sound.key,audio),{once:true});
-    audio.addEventListener('error',()=>{finish(sound.key,audio);message('Could not play '+sound.label+'.');},{once:true});
-    audio.play().then(()=>message('Playing '+sound.label)).catch(()=>{finish(sound.key,audio);message('Could not play '+sound.label+'. Tap to try again.');});
+    audio.addEventListener('error',()=>{finish(sound.key,audio);message('Could not play '+sound.label+'.',true);},{once:true});
+    audio.play().then(()=>message('Playing '+sound.label)).catch(()=>{finish(sound.key,audio);message('Could not play '+sound.label+'. Tap to try again.',true);});
   }
-  function show(id,focus=false){
-    selected=collections.find(c=>c.id===id); if(!selected)return;
-    pads.classList.toggle('patton-theme',id==='patton-oswalt');document.querySelector('#art-credit').hidden=id!=='patton-oswalt';
-    for(const t of tabs.querySelectorAll('button')){const current=t.dataset.id===id;t.setAttribute('aria-selected',String(current));t.tabIndex=current?0:-1;if(current&&focus)t.focus();}
-    pads.setAttribute('aria-labelledby','tab-'+id);pads.replaceChildren();
-    for(const sound of selected.sounds){const b=document.createElement('button');b.className='pad';b.textContent=sound.label;b.dataset.key=sound.key;b.addEventListener('click',()=>play(sound));pads.append(b);}
-    refreshPlaying();message('');
+  function render(collections){
+    const order=['virtual-mennu','professor-frink','simpsons','patton-oswalt','comedy','actual-sounds','family-guy','rustlers-rhapsody','the-big-lebowski','odds-and-ends'];
+    const rank=c=>{const i=order.indexOf(c.id);return i<0?order.length:i;};
+    collections.sort((a,b)=>rank(a)-rank(b)||a.label.localeCompare(b.label));
+    for(const c of collections){
+      const section=document.createElement('section');section.className='collection';section.dataset.group=c.id;
+      const h=document.createElement('h2');h.id='heading-'+c.id;h.textContent=c.label;section.setAttribute('aria-labelledby',h.id);section.append(h);
+      const grid=document.createElement('div');grid.className='grid';grid.classList.toggle('patton-theme',c.id==='patton-oswalt');
+      for(const sound of c.sounds){const b=document.createElement('button');b.className='pad';b.textContent=sound.label;b.dataset.key=sound.key;b.addEventListener('click',()=>play(sound));grid.append(b);}
+      section.append(grid);
+      if(c.id==='patton-oswalt')section.append(document.querySelector('#credit-template').content.cloneNode(true));
+      root.append(section);
+    }
+    message('');
   }
-  tabs.addEventListener('keydown',e=>{const i=collections.findIndex(c=>c.id===selected?.id);let next;if(e.key==='ArrowRight')next=(i+1)%collections.length;else if(e.key==='ArrowLeft')next=(i-1+collections.length)%collections.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=collections.length-1;else return;e.preventDefault();show(collections[next].id,true);});
   fetch('/api/collections').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{
-    collections=data.collections;
-    if(!collections.length){message('No sounds available yet.');return;}
-    for(const c of collections){let b=document.createElement('button');b.id='tab-'+c.id;b.className='tab';b.dataset.id=c.id;b.role='tab';b.setAttribute('aria-controls','pads');b.textContent=c.label;b.addEventListener('click',()=>show(c.id));tabs.append(b);}
-    show(collections[0].id);
-  }).catch(()=>message('Could not load sounds. Refresh to try again.'));
+    if(!data.collections.length){message('No sounds available yet.',true);return;}
+    render(data.collections);
+  }).catch(()=>message('Could not load sounds. Refresh to try again.',true));
 })();
 </script>
 </body>
