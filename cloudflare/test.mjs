@@ -7,6 +7,7 @@ const names=await readdir(source);
 const objects=new Map(await Promise.all(names.filter(x=>x.endsWith('.mp3')).map(async name=>['public/virtual-mennu/'+name,await readFile(source+'/'+name)])));
 objects.set('private/not-public.mp3',Buffer.from('not public'));
 objects.set('public/professor-frink/Test clip.mp3',Buffer.from('test fixture only'));
+objects.set("public/professor-frink/Otto - I don't.mp3",Buffer.from('test fixture only'));
 objects.set('public/montypythonator/Another clip.mp3',Buffer.from('test fixture only'));
 objects.set('public/virtual-mennu/ignore.txt',Buffer.from('ignore'));
 const bucket={
@@ -23,6 +24,9 @@ assert.ok(markup.includes('audio.volume=1;'));
 assert.ok(markup.includes('<footer><a href="https://mennu.com/">mennu.com</a></footer>'));
 const data=await (await request('/api/collections')).json();
 assert.equal(data.collections.length,3);
+assert.equal(data.collections.find(c=>c.id==='professor-frink').sounds[0].label,"Otto I Don't");
+assert.ok(!markup.includes('patton-theme'));
+assert.ok(!markup.includes('role=\"tablist\"'));
 const virtual=data.collections[0];
 assert.equal(virtual.id,'virtual-mennu');
 assert.deepEqual(virtual.sounds.map(x=>x.label),['Hoomoose','Beer Nuts','Hell','Math','The Regiment','Foghat']);
