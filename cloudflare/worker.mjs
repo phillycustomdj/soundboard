@@ -9,7 +9,7 @@ function parse(key){
   if(parts.length!==2||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(parts[0])||!/^([^./\\][^/\\]*)\.mp3$/i.test(parts[1])||/[\x00-\x1f\x7f]/.test(parts[1]))return null;
   return {id:parts[0],file:parts[1]};
 }
-function label(text){return text.replace(/\.mp3$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());}
+function label(text){return text.replace(/\.mp3$/i,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim().replace(/(^|[^\w'’])(\w)/g,(_,prefix,c)=>prefix+c.toUpperCase()).replace(/(['’])(S|T|D|M|RE|VE|LL)\b/g,(_,apostrophe,suffix)=>apostrophe+suffix.toLowerCase());}
 const plain=(text,status=200,headers={})=>new Response(text,{status,headers:{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff',...headers}});
 async function collections(bucket){
   const groups=new Map();let cursor;
@@ -53,7 +53,7 @@ export default {async fetch(request,env){
   try{
     if(!['GET','HEAD'].includes(request.method))return plain('Method not allowed',405,{Allow:'GET, HEAD'});
     const path=new URL(request.url).pathname;
-    if(path==='/'||path==='/index.html')return new Response(request.method==='HEAD'?null:HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://thumb.wikimedia.org https://upload.wikimedia.org; media-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});
+    if(path==='/'||path==='/index.html')return new Response(request.method==='HEAD'?null:HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});
     if(path==='/api/collections')return new Response(request.method==='HEAD'?null:JSON.stringify({collections:await collections(env.SOUNDS)}),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
     if(path.startsWith('/audio/')){let key;try{key=prefix+decodeURIComponent(path.slice(7));}catch{return plain('Not found',404);}return await audio(request,env.SOUNDS,key);}
     return plain('Not found',404);
