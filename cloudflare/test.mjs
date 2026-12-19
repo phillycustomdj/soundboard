@@ -18,7 +18,7 @@ const env={SOUNDS:bucket};
 const request=(path,options)=>worker.fetch(new Request('https://soundboard.mennu.com'+path,options),env);
 const home=await request('/');assert.equal(home.status,200);
 const markup=await home.text();
-for(const removed of ['Yummy for your morphic field','LEGACY • 2026','id="random"','id="stop"','id="volume"'])assert.ok(!markup.includes(removed),removed);
+for(const removed of ['Yummy for your morphic field','LEGACY • 2026','id="random"','id="stop"','id="volume"',"selected.sounds.length+' sounds'"])assert.ok(!markup.includes(removed),removed);
 assert.ok(markup.includes('audio.volume=1;'));
 assert.ok(markup.includes('<footer><a href="https://mennu.com/">mennu.com</a></footer>'));
 const data=await (await request('/api/collections')).json();
