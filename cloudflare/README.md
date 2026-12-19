@@ -24,3 +24,10 @@ streams MP3s, and returns HTTP 206 for partial reads. The bucket itself is priva
 Use the Cloudflare connector to deploy the reviewed module only after approval;
 enable logs and traces, disable workers.dev/version previews, and set the specific
 custom domain without changing the existing mennu.com Worker routes.
+
+## Social share card
+`node share-card.mjs` generates the 1200 × 630 PNG using Sharp. Upload the reviewed
+image to R2 under `assets/share-card-v1.png`; the Worker serves only the explicit
+`/share-card-v1.png` route, outside the audio catalog. The page includes Open Graph
+and X/Twitter card metadata. For future art changes create a new versioned URL
+and R2 key so link preview caches can refresh.
