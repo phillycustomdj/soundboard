@@ -3,6 +3,7 @@ const HTML = "__HTML__";
 const initialOrder=['hoomoose.mp3','beer-nuts.mp3','hell.mp3','math.mp3','the-regiment.mp3','foghat.mp3'];
 const labels={'virtual-mennu':'Virtual Mennu','professor-frink':'Professor Frink','montypythonator':'Monty Pythonator','rustlers-rhapsody':"Rustler’s Rhapsody",'simpsons':'The Simpsons','odds-and-ends':'Odds and Ends'};
 const prefix='public/';
+const sharePath='/share-card-v1.png', shareKey='assets/share-card-v1.png';
 function parse(key){
   if(!key.startsWith(prefix))return null;
   const parts=key.slice(prefix.length).split('/');
@@ -54,6 +55,13 @@ export default {async fetch(request,env){
     if(!['GET','HEAD'].includes(request.method))return plain('Method not allowed',405,{Allow:'GET, HEAD'});
     const path=new URL(request.url).pathname;
     if(path==='/'||path==='/index.html')return new Response(request.method==='HEAD'?null:HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});
+    if(path===sharePath){
+      const object=request.method==='HEAD'?await env.SOUNDS.head(shareKey):await env.SOUNDS.get(shareKey);
+      if(!object)return plain('Not found',404);
+      const headers={'Content-Type':'image/png','Content-Length':String(object.size),'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'};
+      if(object.httpEtag)headers.ETag=object.httpEtag;
+      return new Response(request.method==='HEAD'?null:object.body,{headers});
+    }
     if(path==='/api/collections')return new Response(request.method==='HEAD'?null:JSON.stringify({collections:await collections(env.SOUNDS)}),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
     if(path.startsWith('/audio/')){let key;try{key=prefix+decodeURIComponent(path.slice(7));}catch{return plain('Not found',404);}return await audio(request,env.SOUNDS,key);}
     return plain('Not found',404);
